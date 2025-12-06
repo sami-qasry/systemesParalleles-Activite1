@@ -1,0 +1,33 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: supplier-service
+  cloud:
+    stream:
+      kafka:
+        binder:
+          brokers: localhost:9092
+          autoCreateTopics: true
+      bindings:
+        supplyMessage-out-0:
+          destination: messages
+          content-type: application/json
+        supplyPageView-out-0:
+          destination: page-views
+          content-type: application/json
+      poller:
+        fixed-delay: 5000  # Generate data every 5 seconds
+    function:
+      definition: supplyMessage;supplyPageView
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+supplier:
+  enabled: true
+  interval: 5000

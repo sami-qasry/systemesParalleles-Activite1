@@ -1,0 +1,44 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: analytics-service
+  cloud:
+    stream:
+      kafka:
+        streams:
+          binder:
+            brokers: localhost:9092
+            configuration:
+              default:
+                key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+                value.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+                commit.interval.ms: 1000
+        binder:
+          brokers: localhost:9092
+      bindings:
+        processMessage-in-0:
+          destination: messages
+          content-type: application/json
+        processMessage-out-0:
+          destination: analytics-output
+          content-type: application/json
+        processPageView-in-0:
+          destination: page-views
+          content-type: application/json
+        processPageView-out-0:
+          destination: page-analytics-output
+          content-type: application/json
+        wordCount-in-0:
+          destination: messages
+        wordCount-out-0:
+          destination: word-count-output
+    function:
+      definition: processMessage;processPageView;wordCount
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

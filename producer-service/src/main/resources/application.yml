@@ -1,0 +1,27 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: producer-service
+  cloud:
+    stream:
+      kafka:
+        binder:
+          brokers: localhost:9092
+          autoCreateTopics: true
+      bindings:
+        sendMessage-out-0:
+          destination: messages
+          content-type: application/json
+        sendPageView-out-0:
+          destination: page-views
+          content-type: application/json
+    function:
+      definition: sendMessage;sendPageView
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

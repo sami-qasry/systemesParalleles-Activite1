@@ -1,0 +1,36 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: consumer-service
+  cloud:
+    stream:
+      kafka:
+        binder:
+          brokers: localhost:9092
+          autoCreateTopics: true
+        bindings:
+          consumeMessage-in-0:
+            consumer:
+              startOffset: earliest
+          consumePageView-in-0:
+            consumer:
+              startOffset: earliest
+      bindings:
+        consumeMessage-in-0:
+          destination: messages
+          content-type: application/json
+          group: consumer-group
+        consumePageView-in-0:
+          destination: page-views
+          content-type: application/json
+          group: consumer-group
+    function:
+      definition: consumeMessage;consumePageView
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
